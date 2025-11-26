@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E1F5FE"
+    android:padding="20dp">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="HydroTrack"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="#01579B"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Daily Hydration Goal"
+        android:layout_below="@id/tvTitle"
+        android:layout_centerHorizontal="true"
+        android:textColor="#0277BD"/>
+
+    <!-- The Progress Circle Container -->
+    <RelativeLayout
+        android:id="@+id/progressContainer"
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:layout_centerInParent="true">
+
+        <!-- Gray Background Circle (Empty State) -->
+        <ProgressBar
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="false"
+            android:max="100"
+            android:progress="100"
+            android:progressDrawable="@drawable/circle_progress"
+            android:alpha="0.2"/>
+
+        <!-- Blue Foreground Circle (Actual Progress) -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:indeterminate="false"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/circle_progress"/>
+
+        <!-- Percentage Text in Middle -->
+        <TextView
+            android:id="@+id/tvProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="0%"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:textColor="#01579B"/>
+    </RelativeLayout>
+
+    <!-- Controls -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="40dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <!-- Small Drink Button -->
+        <Button
+            android:id="@+id/btnAddSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+250ml"
+            android:backgroundTint="#4FC3F7"
+            android:layout_marginEnd="10dp"/>
+
+        <!-- Large Drink Button -->
+        <Button
+            android:id="@+id/btnAddLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+500ml"
+            android:backgroundTint="#039BE5"/>
+    </LinearLayout>
+
+    <!-- Smart Reminder Button (Tech Flex) -->
+    <Button
+        android:id="@+id/btnSimulateReminder"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Test Reminder AI"
+        android:textSize="10sp"
+        android:backgroundTint="#B0BEC5"
+        android:layout_above="@id/progressContainer"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="20dp"/>
+
+</RelativeLayout>
